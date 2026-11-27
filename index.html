@@ -3,1322 +3,242 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FlightLog | Aerospace Portfolio</title>
+<title>D-Day 과제 플래너</title>
 <style>
   :root {
-    --navy: #0a1930;
-    --blue: #2563eb;
-    --sky: #60a5fa;
-    --pale: #eff6ff;
-    --white: #ffffff;
-    --text: #172b4d;
-    --muted: #7890ae;
-    --border: #e2eaf5;
+    --navy: #0b2a5b;
+    --blue: #1559c7;
+    --sky: #dce8fb;
+    --bg: #f4f7fc;
+    --text: #12233f;
+    --muted: #55657e;
+    --red: #c43b3b;
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
+  * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystem-ui, "Segoe UI", "Noto Sans KR",
-                 sans-serif;
-    background: #f6f9fd;
+    margin: 0;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button, input {
-    font: inherit;
-  }
-
-  button {
-    cursor: pointer;
-  }
-
-  .container {
-    width: min(1120px, 90%);
-    margin: 0 auto;
-  }
-
-  /* NAV */
-  header {
-    background: rgba(255,255,255,.95);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(12px);
-  }
-
-  .nav {
-    height: 76px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logo {
-    font-weight: 900;
-    font-size: 23px;
-    letter-spacing: -1px;
-    color: var(--navy);
-  }
-
-  .logo span {
-    color: var(--blue);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    font-size: 14px;
-    color: #5c7090;
-    font-weight: 600;
-  }
-
-  .nav-links a:hover {
-    color: var(--blue);
-  }
-
-  .nav-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .btn {
-    padding: 11px 20px;
-    border-radius: 10px;
-    border: 0;
-    font-weight: 700;
-    transition: .2s;
-  }
-
-  .btn-primary {
-    background: var(--blue);
-    color: white;
-  }
-
-  .btn-primary:hover {
-    background: #1d4ed8;
-    transform: translateY(-1px);
-  }
-
-  .btn-outline {
-    background: white;
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-
-  .btn-outline:hover {
-    background: var(--pale);
-  }
-
-  /* HERO */
-  .hero {
-    background:
-      radial-gradient(circle at 80% 20%, #1e4e92 0%, transparent 32%),
-      linear-gradient(125deg, #08172e, #123967 65%, #1553a2);
-    color: white;
-    padding: 100px 0 95px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .hero::after {
-    content: "";
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
-    right: -150px;
-    bottom: -250px;
-    box-shadow: 0 0 0 60px rgba(255,255,255,.03),
-                0 0 0 120px rgba(255,255,255,.02);
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 760px;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    padding: 7px 14px;
-    border: 1px solid rgba(147,197,253,.35);
-    border-radius: 30px;
-    color: #bfdbfe;
-    background: rgba(59,130,246,.13);
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 26px;
-    letter-spacing: .5px;
-  }
-
-  .hero h1 {
-    font-size: clamp(42px, 6.3vw, 76px);
-    line-height: 1.14;
-    letter-spacing: -3px;
-    font-weight: 900;
-    margin-bottom: 26px;
-  }
-
-  .hero h1 span {
-    color: #7db9ff;
-  }
-
-  .hero p {
-    font-size: 18px;
-    color: #d1e4ff;
-    max-width: 620px;
-    line-height: 1.85;
-    margin-bottom: 35px;
-  }
-
-  .hero-buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .hero .btn-primary {
-    background: #60a5fa;
-    color: #082044;
-  }
-
-  .hero .btn-primary:hover {
-    background: #93c5fd;
-  }
-
-  .hero .btn-outline {
-    background: transparent;
-    border: 1px solid rgba(255,255,255,.3);
-    color: white;
-  }
-
-  .hero .btn-outline:hover {
-    background: rgba(255,255,255,.1);
-  }
-
-  /* STATS */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: -35px;
-    position: relative;
-    z-index: 5;
-  }
-
-  .stat-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 27px;
-    box-shadow: 0 10px 35px rgba(20,60,120,.06);
-  }
-
-  .stat-card strong {
-    display: block;
-    font-size: 31px;
-    font-weight: 900;
-    color: var(--blue);
-    margin-bottom: 4px;
-  }
-
-  .stat-card span {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  /* SECTION */
-  section {
-    padding: 95px 0;
-  }
-
-  .section-heading {
-    margin-bottom: 40px;
-  }
-
-  .section-label {
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .section-heading h2 {
-    font-size: clamp(30px, 4vw, 44px);
-    letter-spacing: -1.5px;
-    font-weight: 900;
-    color: var(--navy);
-    margin-bottom: 13px;
-  }
-
-  .section-heading p {
-    color: #6d819d;
-    font-size: 16px;
-    max-width: 650px;
-  }
-
-  /* ABOUT */
-  .about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-
-  .about-visual {
-    background: linear-gradient(145deg, #dbeafe, #eff6ff 55%, #bfdbfe);
-    border-radius: 24px;
-    min-height: 360px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .about-visual::before,
-  .about-visual::after {
-    content: "";
-    position: absolute;
-    border: 1px solid rgba(37,99,235,.15);
-    border-radius: 50%;
-    width: 250px;
-    height: 250px;
-  }
-
-  .about-visual::after {
-    width: 340px;
-    height: 340px;
-  }
-
-  .plane-icon {
-    font-size: 95px;
-    z-index: 2;
-    transform: rotate(-15deg);
-    filter: drop-shadow(0 18px 20px rgba(37,99,235,.2));
-  }
-
-  .about-text h3 {
-    font-size: 27px;
-    line-height: 1.4;
-    margin-bottom: 20px;
-    letter-spacing: -.8px;
-  }
-
-  .about-text p {
-    color: #627792;
-    margin-bottom: 16px;
-    line-height: 1.9;
-  }
-
-  .tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 23px;
-  }
-
-  .tag {
-    padding: 8px 13px;
-    border-radius: 8px;
-    background: #eff6ff;
-    color: #2563eb;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  /* PROJECTS */
-  .projects-section {
-    background: #eef4fc;
-  }
-
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-
-  .project-card {
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #e0eaf7;
-    transition: .25s;
-  }
-
-  .project-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 15px 35px rgba(30,70,130,.1);
-  }
-
-  .project-top {
-    height: 175px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 60px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .project-top.blue {
-    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
-  }
-
-  .project-top.dark {
-    background: linear-gradient(135deg, #122f56, #2563eb);
-  }
-
-  .project-top.sky {
-    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
-  }
-
-  .project-body {
-    padding: 25px;
-  }
-
-  .project-category {
-    color: #3b82f6;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-  }
-
-  .project-body h3 {
-    font-size: 21px;
-    color: var(--navy);
-    margin-bottom: 12px;
-    letter-spacing: -.5px;
-  }
-
-  .project-body p {
-    color: #71839c;
-    font-size: 14px;
-    min-height: 70px;
-    line-height: 1.8;
-  }
-
-  .project-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 18px;
-  }
-
-  .mini-tag {
-    background: #f1f5f9;
-    color: #60748f;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  /* GOALS */
-  .goal-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-
-  .goal-card {
-    padding: 28px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: white;
-  }
-
-  .goal-icon {
-    width: 52px;
-    height: 52px;
-    background: #eff6ff;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    margin-bottom: 20px;
-  }
-
-  .goal-card h3 {
-    font-size: 19px;
-    margin-bottom: 10px;
-  }
-
-  .goal-card p {
-    color: #7487a1;
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  /* SIGNUP */
-  .signup-section {
-    background: linear-gradient(130deg, #0b1e39, #123b72);
-    color: white;
-  }
-
-  .signup-layout {
-    display: grid;
-    grid-template-columns: 1fr 420px;
-    gap: 65px;
-    align-items: center;
-  }
-
-  .signup-copy .section-label {
-    color: #93c5fd;
-  }
-
-  .signup-copy h2 {
-    font-size: clamp(34px, 4.5vw, 52px);
-    font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
-  }
-
-  .signup-copy p {
-    color: #c5d9f5;
-    line-height: 1.9;
-    font-size: 16px;
-  }
-
-  .signup-benefits {
-    margin-top: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    color: #dbeafe;
-    font-size: 15px;
-  }
-
-  .signup-box {
-    background: white;
-    color: var(--text);
-    border-radius: 22px;
-    padding: 35px;
-    box-shadow: 0 25px 60px rgba(0,0,0,.2);
-  }
-
-  .signup-box h3 {
-    font-size: 25px;
-    font-weight: 900;
-    margin-bottom: 6px;
-  }
-
-  .signup-box .subtext {
-    color: #8595ad;
-    font-size: 14px;
-    margin-bottom: 22px;
-  }
-
-  .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #eff4fb;
-    padding: 5px;
-    border-radius: 10px;
-    margin-bottom: 24px;
-  }
-
-  .tab {
-    border: 0;
-    background: transparent;
-    border-radius: 8px;
-    padding: 10px;
-    font-weight: 700;
-    color: #7b8da7;
-  }
-
-  .tab.active {
-    background: white;
-    color: #2563eb;
-    box-shadow: 0 2px 7px rgba(0,0,0,.06);
-  }
-
-  .form-group {
-    margin-bottom: 16px;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 800;
-    margin-bottom: 7px;
-    color: #334966;
-  }
-
-  .form-group input {
-    width: 100%;
-    padding: 13px 14px;
-    border-radius: 10px;
-    border: 1px solid #dce6f2;
-    outline: none;
-    background: #fbfdff;
-    color: #1e3351;
-    font-size: 15px;
-    transition: .2s;
-  }
-
-  .form-group input:focus {
-    border-color: #60a5fa;
-    box-shadow: 0 0 0 3px rgba(96,165,250,.15);
-  }
-
-  .submit-btn {
-    width: 100%;
-    padding: 15px;
-    border: 0;
-    border-radius: 10px;
-    background: #2563eb;
-    color: white;
-    font-weight: 800;
-    margin-top: 5px;
-    transition: .2s;
-  }
-
-  .submit-btn:hover {
-    background: #1d4ed8;
-  }
-
-  .form-message {
-    font-size: 13px;
-    margin-top: 14px;
-    text-align: center;
-    min-height: 20px;
-    font-weight: 600;
-  }
-
-  .form-message.error {
-    color: #dc2626;
-  }
-
-  .form-message.success {
-    color: #059669;
-  }
-
-  .privacy-note {
-    margin-top: 15px;
-    color: #94a3b8;
-    font-size: 11px;
-    text-align: center;
-    line-height: 1.7;
-  }
-
-  /* MEMBER PANEL */
-  .member-panel {
-    display: none;
-    margin-top: 30px;
-    padding: 20px;
-    border-radius: 14px;
-    background: #f1f6ff;
-    border: 1px solid #dbeafe;
-  }
-
-  .member-panel.show {
-    display: block;
-  }
-
-  .member-panel h4 {
-    margin-bottom: 12px;
-    color: #1e3a5f;
-  }
-
-  .member-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 220px;
-    overflow-y: auto;
-  }
-
-  .member-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    background: white;
-    padding: 10px 12px;
-    border-radius: 9px;
-    font-size: 13px;
-  }
-
-  .member-item .member-email {
-    color: #71839c;
-    overflow-wrap: anywhere;
-  }
-
-  .delete-member {
-    border: 0;
-    color: #dc2626;
-    background: #fee2e2;
-    padding: 5px 9px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  /* FOOTER */
-  footer {
-    padding: 30px 0;
-    background: #07152b;
-    color: #9db1cc;
-    font-size: 13px;
-  }
-
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: center;
-  }
-
-  footer .logo {
-    color: white;
-    font-size: 20px;
-  }
-
-  /* MOBILE */
-  @media (max-width: 850px) {
-    .nav-links {
-      display: none;
-    }
-
-    .about {
-      grid-template-columns: 1fr;
-      gap: 30px;
-    }
-
-    .about-visual {
-      min-height: 260px;
-    }
-
-    .projects {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .signup-layout {
-      grid-template-columns: 1fr;
-      gap: 35px;
-    }
-
-    .signup-box {
-      max-width: 520px;
-      width: 100%;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .container {
-      width: 90%;
-    }
-
-    .nav {
-      height: 65px;
-    }
-
-    .logo {
-      font-size: 20px;
-    }
-
-    .nav-actions .btn {
-      padding: 9px 12px;
-      font-size: 13px;
-    }
-
-    .hero {
-      padding: 70px 0 80px;
-    }
-
-    .hero h1 {
-      letter-spacing: -1.8px;
-    }
-
-    .hero p {
-      font-size: 15px;
-    }
-
-    section {
-      padding: 70px 0;
-    }
-
-    .stats {
-      grid-template-columns: 1fr;
-      margin-top: -25px;
-      gap: 10px;
-    }
-
-    .stat-card {
-      padding: 20px;
-    }
-
-    .stat-card strong {
-      font-size: 25px;
-    }
-
-    .projects {
-      grid-template-columns: 1fr;
-    }
-
-    .project-body p {
-      min-height: unset;
-    }
-
-    .goal-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .signup-box {
-      padding: 24px;
-    }
-
-    .signup-copy h2 {
-      font-size: 36px;
-    }
-
-    .footer-inner {
-      flex-direction: column;
-      text-align: center;
-    }
+    line-height: 1.5;
+  }
+  header { background: var(--navy); color: #fff; padding: 28px 16px 20px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header p { margin: 0; color: #c9daf2; }
+  main { max-width: 680px; margin: 20px auto 40px; padding: 0 16px; }
+
+  .panel { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 4px 14px rgba(11, 42, 91, 0.08); margin-bottom: 16px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  form .full { grid-column: 1 / -1; }
+  label { font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 4px; }
+  input, select, button { width: 100%; font: inherit; font-size: 1.05rem; padding: 12px; border-radius: 10px; border: 1px solid #c5d4ea; }
+  button { background: var(--blue); color: #fff; border: none; cursor: pointer; font-weight: 700; }
+  button:hover { filter: brightness(1.1); }
+  .error { color: var(--red); font-size: 0.9rem; min-height: 1.2em; margin: 6px 0 0; }
+
+  .progress-text { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; }
+  .bar { height: 14px; background: var(--sky); border-radius: 999px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--blue); transition: width 0.4s; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .chip { width: auto; padding: 6px 14px; border-radius: 999px; background: var(--sky); color: var(--navy); font-size: 0.95rem; }
+  .chip.active { background: var(--navy); color: #fff; }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+  li {
+    background: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+    display: flex; gap: 12px; align-items: center;
+    border-left: 8px solid var(--blue); box-shadow: 0 2px 8px rgba(11, 42, 91, 0.06);
+  }
+  li.urgent { border-left-color: var(--red); }
+  li.urgent .dday { color: var(--red); }
+  li.past, li.done { opacity: 0.55; border-left-color: #9aa8bd; }
+  li.done .title { text-decoration: line-through; }
+  li input[type=checkbox] { width: 24px; height: 24px; flex: none; }
+  .info { flex: 1; min-width: 0; }
+  .title { font-weight: 700; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .dday { font-weight: 800; font-size: 1.35rem; color: var(--blue); min-width: 74px; text-align: right; }
+  .del { width: auto; background: #eef1f6; color: var(--muted); padding: 6px 10px; font-size: 0.9rem; }
+  .empty { text-align: center; color: var(--muted); padding: 24px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 16px; }
+
+  @media (max-width: 480px) {
+    form { grid-template-columns: 1fr; }
+    .dday { font-size: 1.1rem; min-width: 56px; }
   }
 </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
 <header>
-  <div class="container nav">
-    <a href="#" class="logo">Flight<span>Log.</span></a>
-
-    <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#goals">Vision</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="btn btn-outline" onclick="scrollToSignup()">로그인</button>
-      <button class="btn btn-primary" onclick="scrollToSignup('signup')">회원가입</button>
-    </div>
-  </div>
+  <h1>📌 D-Day 과제 플래너</h1>
+  <p>흩어진 마감일을 한 화면에서</p>
 </header>
 
-<!-- HERO -->
 <main>
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="eyebrow">AEROSPACE ENGINEERING STUDENT</div>
-      <h1>
-        꿈을 설계하고,<br>
-        <span>우주를 향해.</span>
-      </h1>
-      <p>
-        항공우주공학을 공부하며 비행체와 우주 시스템의 원리를 탐구하고,
-        이론을 실제 설계와 프로젝트로 연결하는 과정을 기록합니다.
-        배움과 도전의 기록, FlightLog.
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">프로젝트 보기 ↗</a>
-        <a href="#about" class="btn btn-outline">나에 대해 알아보기</a>
+  <section class="panel">
+    <form id="taskForm" novalidate>
+      <div class="full">
+        <label for="title">과제명</label>
+        <input id="title" maxlength="60" placeholder="예: 열역학 실험 보고서">
       </div>
-    </div>
+      <div>
+        <label for="subject">과목</label>
+        <input id="subject" maxlength="20" placeholder="예: 열역학">
+      </div>
+      <div>
+        <label for="due">마감일</label>
+        <input id="due" type="date">
+      </div>
+      <div class="full"><button type="submit">추가하기</button></div>
+    </form>
+    <p class="error" id="error" role="alert"></p>
   </section>
 
-  <!-- STATS -->
-  <div class="container">
-    <div class="stats">
-      <div class="stat-card">
-        <strong>02 YEAR</strong>
-        <span>항공우주공학 전공</span>
-      </div>
-      <div class="stat-card">
-        <strong>ENGINEERING</strong>
-        <span>공학적 문제 해결과 설계</span>
-      </div>
-      <div class="stat-card">
-        <strong>FUTURE</strong>
-        <span>항공우주 산업 엔지니어</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="section-heading">
-        <div class="section-label">About Me</div>
-        <h2>엔지니어로 성장하는 과정</h2>
-        <p>지식을 쌓는 데 그치지 않고, 직접 계산하고 분석하며 설계하는 엔지니어를 목표로 합니다.</p>
-      </div>
-
-      <div class="about">
-        <div class="about-visual">
-          <div class="plane-icon">✈️</div>
-        </div>
-
-        <div class="about-text">
-          <h3>항공우주공학을 통해<br>더 넓은 가능성을 탐구합니다.</h3>
-          <p>
-            항공우주 분야의 다양한 시스템이 어떤 물리적 원리로 작동하는지 이해하고,
-            수학과 공학 지식을 활용해 실제 문제를 해결하는 과정에 관심이 있습니다.
-          </p>
-          <p>
-            학업에서 배운 이론을 프로젝트에 적용하고, 계산 결과를 검증하며,
-            설계 과정에서 발생하는 문제를 분석하는 경험을 쌓고 있습니다.
-          </p>
-
-          <div class="tag-list">
-            <span class="tag">Aerospace</span>
-            <span class="tag">Engineering</span>
-            <span class="tag">Numerical Analysis</span>
-            <span class="tag">Design</span>
-            <span class="tag">Problem Solving</span>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="panel">
+    <div class="progress-text"><span>완료율</span><span id="progressLabel">0 / 0 (0%)</span></div>
+    <div class="bar"><div id="progressBar"></div></div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="projects-section" id="projects">
-    <div class="container">
-      <div class="section-heading">
-        <div class="section-label">Portfolio</div>
-        <h2>Projects & Exploration</h2>
-        <p>수업과 개인 학습을 통해 진행한 공학 프로젝트와 앞으로 도전할 분야입니다.</p>
-      </div>
-
-      <div class="projects">
-
-        <article class="project-card">
-          <div class="project-top blue">🚀</div>
-          <div class="project-body">
-            <div class="project-category">SPACE PROPULSION</div>
-            <h3>궤도기동용 우주 추진 시스템 개념 설계</h3>
-            <p>
-              임무 요구조건을 기반으로 추진 시스템의 성능을 계산하고,
-              추진제와 시스템 질량 및 궤도 기동 성능을 검토하는 개념 설계.
-            </p>
-            <div class="project-footer">
-              <span class="mini-tag">Propulsion</span>
-              <span class="mini-tag">Mission Analysis</span>
-              <span class="mini-tag">Design</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top dark">📐</div>
-          <div class="project-body">
-            <div class="project-category">ENGINEERING ANALYSIS</div>
-            <h3>공학 시스템 계산 및 성능 분석</h3>
-            <p>
-              공학 문제의 변수와 조건을 설정하고, 계산 과정을 체계화하여
-              결과의 타당성과 시스템 성능을 분석하는 역량 개발.
-            </p>
-            <div class="project-footer">
-              <span class="mini-tag">Analysis</span>
-              <span class="mini-tag">Calculation</span>
-              <span class="mini-tag">Verification</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top sky">🛰️</div>
-          <div class="project-body">
-            <div class="project-category">FUTURE PROJECT</div>
-            <h3>항공우주 시스템 탐구</h3>
-            <p>
-              항공기와 우주 시스템의 작동 원리를 탐구하고,
-              전공 지식을 활용한 설계·해석 프로젝트를 지속적으로 확장할 계획.
-            </p>
-            <div class="project-footer">
-              <span class="mini-tag">Aircraft</span>
-              <span class="mini-tag">Space</span>
-              <span class="mini-tag">Research</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- VISION -->
-  <section id="goals">
-    <div class="container">
-      <div class="section-heading">
-        <div class="section-label">My Direction</div>
-        <h2>앞으로의 성장 방향</h2>
-        <p>지금의 학습을 미래의 실무 역량으로 연결하기 위한 세 가지 목표입니다.</p>
-      </div>
-
-      <div class="goal-grid">
-        <div class="goal-card">
-          <div class="goal-icon">📘</div>
-          <h3>기초를 탄탄하게</h3>
-          <p>역학, 열역학, 유체역학, 수치해석 등 전공 기초를 깊이 이해하고 실제 문제에 적용합니다.</p>
-        </div>
-
-        <div class="goal-card">
-          <div class="goal-icon">🛠️</div>
-          <h3>직접 설계하고 검증하기</h3>
-          <p>이론과 계산을 설계 프로젝트로 발전시키고, 결과를 비교·검증하는 과정을 경험합니다.</p>
-        </div>
-
-        <div class="goal-card">
-          <div class="goal-icon">🌌</div>
-          <h3>항공우주 산업에 도전</h3>
-          <p>항공기 및 우주 시스템에 대한 이해를 바탕으로 산업 현장에서 문제를 해결하는 엔지니어로 성장합니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIGNUP -->
-  <section class="signup-section" id="signup-section">
-    <div class="container signup-layout">
-
-      <div class="signup-copy">
-        <div class="section-label">Join FlightLog</div>
-        <h2>성장의 기록을<br>함께하세요.</h2>
-        <p>
-          프로젝트와 새로운 도전을 기록하는 포트폴리오 공간입니다.
-          계정을 만들고 FlightLog의 멤버가 되어보세요.
-        </p>
-
-        <div class="signup-benefits">
-          <div>✦ 항공우주 프로젝트 포트폴리오 확인</div>
-          <div>✦ FlightLog 멤버 등록</div>
-          <div>✦ 나만의 계정으로 로그인</div>
-        </div>
-
-        <!-- 로그인 시 나타나는 회원 관리 -->
-        <div class="member-panel" id="memberPanel">
-          <h4>👥 가입 멤버 목록</h4>
-          <div class="member-list" id="memberList"></div>
-        </div>
-      </div>
-
-      <div class="signup-box">
-        <h3 id="formTitle">계정 만들기</h3>
-        <p class="subtext" id="formSubtitle">FlightLog에 가입하고 시작하세요.</p>
-
-        <div class="tabs">
-          <button class="tab active" id="signupTab" onclick="switchMode('signup')">회원가입</button>
-          <button class="tab" id="loginTab" onclick="switchMode('login')">로그인</button>
-        </div>
-
-        <form id="authForm">
-          <div class="form-group" id="nameGroup">
-            <label for="name">이름</label>
-            <input type="text" id="name" placeholder="이름을 입력하세요" autocomplete="name">
-          </div>
-
-          <div class="form-group">
-            <label for="email">이메일</label>
-            <input type="email" id="email" placeholder="example@email.com" required autocomplete="email">
-          </div>
-
-          <div class="form-group">
-            <label for="password">비밀번호</label>
-            <input type="password" id="password" placeholder="6자 이상 입력" required minlength="6" autocomplete="new-password">
-          </div>
-
-          <button type="submit" class="submit-btn" id="submitBtn">회원가입</button>
-          <div class="form-message" id="formMessage"></div>
-        </form>
-
-        <p class="privacy-note">
-          데모 사이트입니다. 입력 정보는 현재 브라우저 localStorage에 저장됩니다.
-          실제 서비스용 비밀번호 입력은 권장하지 않습니다.
-        </p>
-      </div>
-
-    </div>
-  </section>
+  <div class="filters" id="filters"></div>
+  <ul id="list"></ul>
 </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container footer-inner">
-    <div class="logo">Flight<span style="color:#60a5fa">Log.</span></div>
-    <div>Engineering my way to the sky. © 2026 FlightLog.</div>
-  </div>
-</footer>
+<footer>이 페이지는 생성형 AI 도구를 활용해 제작되었습니다 · 데이터는 이 브라우저에만 저장됩니다</footer>
 
 <script>
-  // ==============================
-  // FlightLog 회원가입 / 로그인
-  // localStorage 기반 데모
-  // ==============================
+  const KEY = "dday-tasks-v3";
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
+  let currentFilter = "전체";
 
-  const STORAGE_USERS = "flightlog_users";
-  const STORAGE_SESSION = "flightlog_session";
-
-  let currentMode = "signup";
-
-  // 회원 목록 가져오기
-  function getUsers() {
+  // 저장된 데이터 불러오기(손상된 데이터면 빈 목록으로 시작)
+  function load() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_USERS)) || [];
+      const data = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(data) ? data : [];
     } catch (e) {
       return [];
     }
   }
+  let tasks = load();
 
-  // 회원 목록 저장
-  function saveUsers(users) {
-    localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(tasks));
   }
 
-  // 메시지 표시
-  function showMessage(text, type = "") {
-    const message = document.getElementById("formMessage");
-    message.textContent = text;
-    message.className = "form-message " + type;
+  // "2026-11-27"을 UTC가 아닌 '내 지역의 자정'으로 해석한다
+  function parseLocalDate(str) {
+    const [y, m, d] = str.split("-").map(Number);
+    return new Date(y, m - 1, d);
   }
 
-  // 회원가입 / 로그인 모드 변경
-  function switchMode(mode) {
-    currentMode = mode;
-
-    const isSignup = mode === "signup";
-
-    document.getElementById("signupTab").classList.toggle("active", isSignup);
-    document.getElementById("loginTab").classList.toggle("active", !isSignup);
-
-    document.getElementById("nameGroup").style.display = isSignup ? "block" : "none";
-    document.getElementById("name").required = isSignup;
-
-    document.getElementById("formTitle").textContent =
-      isSignup ? "계정 만들기" : "다시 만나서 반가워요";
-
-    document.getElementById("formSubtitle").textContent =
-      isSignup ? "FlightLog에 가입하고 시작하세요." : "계정에 로그인하세요.";
-
-    document.getElementById("submitBtn").textContent =
-      isSignup ? "회원가입" : "로그인";
-
-    document.getElementById("password").autocomplete =
-      isSignup ? "new-password" : "current-password";
-
-    showMessage("");
+  function diffDays(dateStr) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((parseLocalDate(dateStr) - today) / MS_PER_DAY);
   }
 
-  // 회원가입
-  function signup(name, email, password) {
-    const users = getUsers();
+  function ddayLabel(diff) {
+    if (diff === 0) return "D-Day";
+    return diff > 0 ? "D-" + diff : "D+" + Math.abs(diff);
+  }
 
-    const normalizedEmail = email.trim().toLowerCase();
+  // 사용자 입력은 textContent로만 넣는다(XSS 방지)
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
-    if (users.some(user => user.email === normalizedEmail)) {
-      showMessage("이미 가입된 이메일입니다.", "error");
+  function renderFilters() {
+    const box = document.getElementById("filters");
+    box.replaceChildren();
+    const subjects = ["전체", ...new Set(tasks.map(t => t.subject))];
+    if (!subjects.includes(currentFilter)) currentFilter = "전체";
+    subjects.forEach(s => {
+      const chip = el("button", "chip" + (s === currentFilter ? " active" : ""), s);
+      chip.type = "button";
+      chip.addEventListener("click", () => { currentFilter = s; render(); });
+      box.appendChild(chip);
+    });
+  }
+
+  function renderProgress() {
+    const total = tasks.length;
+    const done = tasks.filter(t => t.done).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("progressLabel").textContent = `${done} / ${total} (${pct}%)`;
+    document.getElementById("progressBar").style.width = pct + "%";
+  }
+
+  function renderList() {
+    const list = document.getElementById("list");
+    list.replaceChildren();
+    const visible = tasks
+      .filter(t => currentFilter === "전체" || t.subject === currentFilter)
+      .sort((a, b) => a.done - b.done || parseLocalDate(a.due) - parseLocalDate(b.due));
+
+    if (visible.length === 0) {
+      list.appendChild(el("li", "empty", "등록된 과제가 없습니다. 위에서 첫 과제를 추가해 보세요."));
       return;
     }
 
-    const newUser = {
-      id: Date.now(),
-      name: name.trim(),
-      email: normalizedEmail,
-      password: password,
-      joinedAt: new Date().toLocaleDateString("ko-KR")
-    };
+    visible.forEach(t => {
+      const d = diffDays(t.due);
+      let state = "";
+      if (t.done) state = "done";
+      else if (d < 0) state = "past";
+      else if (d <= 3) state = "urgent";
 
-    users.push(newUser);
-    saveUsers(users);
+      const li = el("li", state);
+      const check = el("input");
+      check.type = "checkbox";
+      check.checked = t.done;
+      check.setAttribute("aria-label", t.title + " 완료");
+      check.addEventListener("change", () => { t.done = check.checked; save(); render(); });
 
-    // 회원가입 후 자동 로그인
-    localStorage.setItem(STORAGE_SESSION, JSON.stringify({
-      name: newUser.name,
-      email: newUser.email
-    }));
+      const info = el("div", "info");
+      info.append(el("div", "title", t.title), el("div", "meta", `${t.subject} · ${t.due}`));
 
-    showMessage("회원가입 완료! 환영합니다.", "success");
-    updateMemberPanel();
-    updateNav();
+      const del = el("button", "del", "삭제");
+      del.type = "button";
+      del.addEventListener("click", () => {
+        if (confirm(`'${t.title}' 과제를 삭제할까요?`)) {
+          tasks = tasks.filter(x => x.id !== t.id);
+          save(); render();
+        }
+      });
 
-    document.getElementById("authForm").reset();
+      li.append(check, info, el("div", "dday", ddayLabel(d)), del);
+      list.appendChild(li);
+    });
   }
 
-  // 로그인
-  function login(email, password) {
-    const users = getUsers();
-    const normalizedEmail = email.trim().toLowerCase();
-
-    const user = users.find(
-      u => u.email === normalizedEmail && u.password === password
-    );
-
-    if (!user) {
-      showMessage("이메일 또는 비밀번호를 확인해주세요.", "error");
-      return;
-    }
-
-    localStorage.setItem(STORAGE_SESSION, JSON.stringify({
-      name: user.name,
-      email: user.email
-    }));
-
-    showMessage(user.name + "님, 로그인되었습니다!", "success");
-    updateNav();
-    updateMemberPanel();
-
-    document.getElementById("authForm").reset();
+  function render() {
+    renderFilters();
+    renderProgress();
+    renderList();
   }
 
-  // 폼 제출
-  document.getElementById("authForm").addEventListener("submit", function(e) {
+  document.getElementById("taskForm").addEventListener("submit", e => {
     e.preventDefault();
+    const title = document.getElementById("title").value.trim();
+    const subject = document.getElementById("subject").value.trim() || "기타";
+    const due = document.getElementById("due").value;
+    const error = document.getElementById("error");
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    if (!title) { error.textContent = "과제명을 입력해 주세요."; return; }
+    if (!due) { error.textContent = "마감일을 선택해 주세요."; return; }
+    error.textContent = "";
 
-    if (password.length < 6) {
-      showMessage("비밀번호는 6자 이상이어야 합니다.", "error");
-      return;
-    }
-
-    if (currentMode === "signup") {
-      if (!name.trim()) {
-        showMessage("이름을 입력해주세요.", "error");
-        return;
-      }
-      signup(name, email, password);
-    } else {
-      login(email, password);
-    }
+    tasks.push({ id: Date.now().toString(36), title, subject, due, done: false });
+    save();
+    e.target.reset();
+    render();
   });
 
-  // 로그아웃
-  function logout() {
-    localStorage.removeItem(STORAGE_SESSION);
-    updateNav();
-    updateMemberPanel();
-    showMessage("로그아웃 되었습니다.");
-  }
-
-  // 현재 세션 사용자
-  function getSession() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_SESSION));
-    } catch (e) {
-      return null;
-    }
-  }
-
-  // NAV 로그인 상태 표시
-  function updateNav() {
-    const session = getSession();
-    const navActions = document.querySelector(".nav-actions");
-
-    if (!session) {
-      navActions.innerHTML = `
-        <button class="btn btn-outline" onclick="scrollToSignup('login')">로그인</button>
-        <button class="btn btn-primary" onclick="scrollToSignup('signup')">회원가입</button>
-      `;
-      return;
-    }
-
-    navActions.innerHTML = `
-      <span style="font-size:13px;font-weight:700;color:#2563eb;margin-right:5px">
-        ${escapeHTML(session.name)}님
-      </span>
-      <button class="btn btn-outline" onclick="logout()">로그아웃</button>
-    `;
-  }
-
-  // 회원 관리 패널
-  function updateMemberPanel() {
-    const session = getSession();
-    const panel = document.getElementById("memberPanel");
-    const list = document.getElementById("memberList");
-
-    if (!session) {
-      panel.classList.remove("show");
-      list.innerHTML = "";
-      return;
-    }
-
-    panel.classList.add("show");
-
-    const users = getUsers();
-
-    if (users.length === 0) {
-      list.innerHTML = "<p>가입한 회원이 없습니다.</p>";
-      return;
-    }
-
-    list.innerHTML = users.map(user => `
-      <div class="member-item">
-        <div>
-          <strong>${escapeHTML(user.name)}</strong><br>
-          <span class="member-email">${escapeHTML(user.email)}</span>
-        </div>
-        ${
-          session.email === user.email
-            ? '<span style="color:#2563eb;font-size:11px;font-weight:700">내 계정</span>'
-            : ''
-        }
-      </div>
-    `).join("");
-  }
-
-  // HTML 삽입 방지용 문자열 처리
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[char];
-    });
-  }
-
-  // 회원가입 / 로그인 위치 이동
-  function scrollToSignup(mode = "login") {
-    document.getElementById("signup-section").scrollIntoView({
-      behavior: "smooth"
-    });
-
-    switchMode(mode);
-
-    setTimeout(() => {
-      document.getElementById(mode === "signup" ? "name" : "email").focus();
-    }, 600);
-  }
-
-  // 초기 실행
-  updateNav();
-  updateMemberPanel();
+  render();
 </script>
-
 </body>
 </html>
