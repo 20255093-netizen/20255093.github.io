@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 학식 투표</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+  background: #f3f7ff;
+  color: #172b4d;
+}
+
+.container {
+  width: min(700px, 92%);
+  margin: 0 auto;
+  padding: 45px 0;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: #12305b;
+  margin-bottom: 12px;
+}
+
+header p {
+  color: #7186a6;
+  font-size: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e1eaf8;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.06);
+}
+
+.card-title {
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.card-subtitle {
+  color: #8192aa;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* 메뉴 선택 */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 2px solid #e5edf9;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  background: white;
+}
+
+.menu-option:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.menu-option.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.menu-option input {
+  accent-color: #2563eb;
+  width: 19px;
+  height: 19px;
+}
+
+.menu-emoji {
+  font-size: 30px;
+}
+
+.menu-name {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.menu-description {
+  color: #8b9bb1;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.vote-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.vote-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.vote-btn:disabled {
+  background: #a8c5f2;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.message {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 20px;
+  color: #2563eb;
+}
+
+/* 결과 */
+.results {
+  margin-top: 25px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 10px;
+}
+
+.total-votes {
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.result-item {
+  margin-bottom: 22px;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  gap: 10px;
+}
+
+.result-name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.result-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #647c9c;
+}
+
+.bar-bg {
+  height: 17px;
+  background: #eaf1fb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+.result-percent {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8b9bb1;
+  text-align: right;
+}
+
+.winner {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+  text-align: center;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.reset-btn {
+  border: 1px solid #dbe5f2;
+  color: #7890ae;
+  background: white;
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #f1f6ff;
+  color: #2563eb;
+}
+
+footer {
+  text-align: center;
+  color: #9aabc1;
+  font-size: 12px;
+  padding: 30px 0 5px;
+}
+
+/* 모바일 */
+@media (max-width: 500px) {
+  .container {
+    padding: 30px 0;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .menu-option {
+    padding: 14px 12px;
+    gap: 11px;
+  }
+
+  .menu-emoji {
+    font-size: 26px;
+  }
+
+  .menu-name {
+    font-size: 15px;
+  }
+
+  .menu-description {
+    font-size: 12px;
+  }
+
+  .card-title {
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge">🍽 CAMPUS FOOD VOTE</div>
+    <h1>오늘 뭐 먹지?</h1>
+    <p>오늘 먹고 싶은 학식 메뉴에 투표해주세요.</p>
+  </header>
+
+  <div class="card">
+    <div class="card-title">오늘의 메뉴 선택</div>
+    <div class="card-subtitle">마음에 드는 메뉴 하나를 골라주세요!</div>
+
+    <div class="menu-list" id="menuList">
+
+      <label class="menu-option" data-menu="0">
+        <input type="radio" name="menu" value="0">
+        <div class="menu-emoji">🍚</div>
+        <div>
+          <div class="menu-name">제육볶음</div>
+          <div class="menu-description">매콤달콤 든든한 한 끼</div>
+        </div>
+      </label>
+
+      <label class="menu-option" data-menu="1">
+        <input type="radio" name="menu" value="1">
+        <div class="menu-emoji">🍜</div>
+        <div>
+          <div class="menu-name">돈까스</div>
+          <div class="menu-description">바삭한 튀김과 소스의 조합</div>
+        </div>
+      </label>
+
+      <label class="menu-option" data-menu="2">
+        <input type="radio" name="menu" value="2">
+        <div class="menu-emoji">🍝</div>
+        <div>
+          <div class="menu-name">잔치국수</div>
+          <div class="menu-description">따뜻하고 깔끔한 국물 한 그릇</div>
+        </div>
+      </label>
+
+    </div>
+
+    <button class="vote-btn" id="voteBtn" onclick="vote()">
+      선택하고 투표하기
+    </button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <!-- 투표 결과 -->
+  <div class="card results">
+    <div class="results-header">
+      <div class="card-title">📊 투표 결과</div>
+      <div class="total-votes" id="totalVotes">0명 참여</div>
+    </div>
+
+    <div id="resultList"></div>
+
+    <div class="winner" id="winner">
+      아직 투표 결과가 없습니다.
+    </div>
+
+    <div class="footer-actions">
+      <button class="reset-btn" onclick="resetVotes()">
+        ↻ 투표 결과 초기화
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    Campus Food Vote · 오늘의 학식 메뉴 투표
+  </footer>
+
+</div>
+
+<script>
+const menus = [
+  { name: "제육볶음", emoji: "🍚" },
+  { name: "돈까스", emoji: "🍜" },
+  { name: "잔치국수", emoji: "🍝" }
+];
+
+const STORAGE_KEY = "campus_food_votes";
+const VOTED_KEY = "campus_food_voted";
+
+// 투표 데이터 불러오기
+function getVotes() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length === menus.length) {
+        return parsed.map(v => Math.max(0, Number(v) || 0));
+      }
+    } catch (e) {}
+  }
+
+  return Array(menus.length).fill(0);
+}
+
+// 투표 데이터 저장
+function saveVotes(votes) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(votes));
+}
+
+// 메뉴 선택 스타일
+document.querySelectorAll(".menu-option").forEach(option => {
+  option.addEventListener("click", () => {
+    document.querySelectorAll(".menu-option").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    option.classList.add("selected");
+  });
+});
+
+// 투표 실행
+function vote() {
+  if (localStorage.getItem(VOTED_KEY)) {
+    document.getElementById("message").textContent =
+      "이미 투표하셨습니다! 결과를 확인해보세요.";
+    return;
+  }
+
+  const selected = document.querySelector('input[name="menu"]:checked');
+
+  if (!selected) {
+    document.getElementById("message").textContent =
+      "먼저 메뉴를 선택해주세요!";
+    return;
+  }
+
+  const index = Number(selected.value);
+  const votes = getVotes();
+
+  votes[index] += 1;
+
+  saveVotes(votes);
+  localStorage.setItem(VOTED_KEY, "true");
+
+  document.getElementById("message").textContent =
+    menus[index].name + " 투표 완료!";
+
+  document.getElementById("voteBtn").disabled = true;
+
+  renderResults();
+}
+
+// 결과 표시
+function renderResults() {
+  const votes = getVotes();
+  const total = votes.reduce((sum, value) => sum + value, 0);
+
+  document.getElementById("totalVotes").textContent =
+    total + "명 참여";
+
+  const resultList = document.getElementById("resultList");
+
+  resultList.innerHTML = menus.map((menu, i) => {
+    const percent = total === 0 ? 0 : (votes[i] / total) * 100;
+
+    return `
+      <div class="result-item">
+        <div class="result-top">
+          <span class="result-name">${menu.emoji} ${menu.name}</span>
+          <span class="result-count">${votes[i]}표</span>
+        </div>
+
+        <div class="bar-bg">
+          <div class="bar" style="width:${percent}%"></div>
+        </div>
+
+        <div class="result-percent">${percent.toFixed(1)}%</div>
+      </div>
+    `;
+  }).join("");
+
+  // 가장 많은 득표 메뉴
+  const winnerBox = document.getElementById("winner");
+
+  if (total === 0) {
+    winnerBox.textContent = "아직 투표 결과가 없습니다.";
+  } else {
+    const maxVotes = Math.max(...votes);
+    const winnerIndexes = votes
+      .map((v, i) => v === maxVotes ? i : -1)
+      .filter(i => i !== -1);
+
+    if (winnerIndexes.length > 1) {
+      winnerBox.textContent =
+        "🤝 현재 공동 1위: " +
+        winnerIndexes.map(i => menus[i].name).join(" · ");
+    } else {
+      winnerBox.textContent =
+        "🏆 현재 1위: " + menus[winnerIndexes[0]].name;
+    }
+  }
+
+  // 이전 투표 여부 반영
+  const hasVoted = localStorage.getItem(VOTED_KEY);
+
+  document.getElementById("voteBtn").disabled = !!hasVoted;
+}
+
+// 초기화
+function resetVotes() {
+  const confirmed = confirm("모든 투표 결과를 초기화할까요?");
+
+  if (!confirmed) return;
+
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(VOTED_KEY);
+
+  document.querySelectorAll('input[name="menu"]').forEach(input => {
+    input.checked = false;
+  });
+
+  document.querySelectorAll(".menu-option").forEach(option => {
+    option.classList.remove("selected");
+  });
+
+  document.getElementById("message").textContent =
+    "투표가 초기화되었습니다.";
+
+  document.getElementById("voteBtn").disabled = false;
+
+  renderResults();
+}
+
+// 페이지 최초 실행
+renderResults();
+</script>
+</body>
+</html>
